@@ -4,6 +4,7 @@ import {EnrollCard} from '../../components/card/EnrollCard.tsx'
 import {CourseOutline} from './CourseOutline.tsx'
 import {TeacherCard} from './TeacherCard.tsx'
 import {CourseReviews} from './CourseReviews.tsx'
+import {JoinBar} from './JoinBar.tsx'
 
 export function CourseBody(){
     const course = useSelector((state:RootState)=>state.public.detail);
@@ -17,7 +18,7 @@ export function CourseBody(){
                 <div className="w-[62%] max-lg:w-[100%] flex flex-col gap-[48px]">
                     <div>
                         <h2 className="mb-[16px]">About This Course</h2>
-                        <p className="whitespace-pre-line wrap-anywhere">{course.description}</p>
+                        <p className="whitespace-pre-line wrap-anywhere body-text">{course.description}</p>
                     </div>
                     <CourseOutline></CourseOutline>
                     <TeacherCard></TeacherCard>
@@ -25,6 +26,7 @@ export function CourseBody(){
                 </div>
                 <div className="w-[34%] max-lg:w-[100%] sticky top-[96px] max-lg:static"><EnrollCard course={course}></EnrollCard></div>
             </div>
+            <JoinBar course={course}></JoinBar>
         </section>
     )
 }

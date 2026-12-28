@@ -4,7 +4,7 @@ export function AuthPanel({title , text , image , alt , children} : AuthPanelPro
     return(
         <section className="page">
             <div className="container flex justify-between items-center">
-                <div data-aos="fade-right" data-aos-once={true} data-aos-duration={1300} className="w-[46%] max-lg:hidden auth-photo">
+                <div data-aos="fade-right" data-aos-once={true} data-aos-duration={1300} className="w-[46%] flex flex-col max-lg:hidden auth-photo">
                     <img src={image} alt={alt}></img>
                     <div className="py-[28px] px-[32px] flex flex-col gap-[8px]">
                         <h2 className="on-dark-title">{title}</h2>

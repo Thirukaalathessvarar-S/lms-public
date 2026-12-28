@@ -1,7 +1,8 @@
-import {useState} from 'react'
+import {useEffect , useState} from 'react'
+import {Link} from 'react-router'
 import {useDispatch , useSelector} from 'react-redux'
 import type {AppDispatch , RootState} from '../../store/store.ts'
-import {startExam} from '../../store/asyncThunk/examThunk.ts'
+import {fetchExamChecklist , startExam} from '../../store/asyncThunk/examThunk.ts'
 import {examState} from '../../utils/examState.ts'
 import {isPast , formatDateTime , formatLength , readableDates} from '../../utils/format.ts'
 import {AttemptList} from '../../components/card/AttemptList.tsx'
@@ -12,10 +13,23 @@ import {Button} from '../../components/common/Button.tsx'
 import {LinkButton} from '../../components/common/LinkButton.tsx'
 import type {ExamIntroProps} from '../../interfaces/types.ts'
 
-export function ExamIntro({exam , exitTo , onOpen} : ExamIntroProps){
+export function ExamIntro({exam , courseId , exitTo , onOpen} : ExamIntroProps){
     const dispatch = useDispatch<AppDispatch>();
     const token = useSelector((state:RootState)=>state.auth.accessToken) ?? '';
-    const {attempts , saving} = useSelector((state:RootState)=>state.exam);
+    const {attempts , saving , checklist} = useSelector((state:RootState)=>state.exam);
+    const isLocked = examState(exam)==='not_open' && attempts.length===0;
+    const openItems = checklist?.courseId===courseId ? checklist.items : [];
+
+    // a locked exam lists what is still open , each with a link to it
+    useEffect(()=>{
+        if(!isLocked || courseId===''){
+            return;
+        }
+        const request = dispatch(fetchExamChecklist({id:courseId , token}));
+        return ()=>{
+            request.abort();
+        };
+    },[isLocked , courseId , token])
     const [isAsking , setAsking] = useState<boolean>(false);
     const [startError , setStartError] = useState<string>('');
     const running = attempts.find((attempt)=>attempt.status==='in_progress' && !isPast(attempt.deadlineAt));
@@ -52,7 +66,7 @@ export function ExamIntro({exam , exitTo , onOpen} : ExamIntroProps){
 
     return(
         <div className="w-[78%] max-lg:w-[100%] mx-auto flex flex-col gap-[28px]">
-            <div><h1>{exam.title}</h1><p className="mt-[8px] whitespace-pre-line wrap-anywhere">{exam.instructions}</p></div>
+            <div><h1>{exam.title}</h1><p className="mt-[8px] whitespace-pre-line wrap-anywhere body-text">{exam.instructions}</p></div>
             <div className="flex flex-wrap justify-between gap-y-[12px]">
                 <div className="w-[49%] max-sm:w-[100%]"><StatBlock icon="fa-solid fa-circle-question" value={exam.questionCount} label="questions"></StatBlock></div>
                 <div className="w-[49%] max-sm:w-[100%]"><StatBlock icon="fa-solid fa-clock" value={formatLength(exam.timeLimitSeconds)} label="time"></StatBlock></div>
@@ -61,7 +75,21 @@ export function ExamIntro({exam , exitTo , onOpen} : ExamIntroProps){
             </div>
             {exam.closesAt && reason==='' && <p className="label"><i className="fa-solid fa-calendar"></i> Open until {formatDateTime(exam.closesAt)}</p>}
             {reason!=='' ?
-                <div className="fact-panel"><p className="card-title">{reason}</p><div><LinkButton to={exitTo} label="Back to the course" variant="btn-quiet"></LinkButton></div></div>
+                <div className="fact-panel">
+                    <p className="card-title">{reason}</p>
+                    {isLocked && openItems.length > 0 &&
+                        <div className="flex flex-col gap-[8px]">
+                            <p className="label">Still open</p>
+                            {openItems.map((item)=>(
+                                <Link key={item.id} to={item.to} className="flex items-start gap-[10px] group">
+                                    <i className="fa-regular fa-square mt-[4px]"></i>
+                                    <span><span className="block font-bold group-hover:underline underline-offset-4">{item.title}</span><span className="block small-text">{item.note}</span></span>
+                                </Link>
+                            ))}
+                        </div>
+                    }
+                    <div><LinkButton to={exitTo} label="Back to the course" variant="btn-quiet"></LinkButton></div>
+                </div>
                 : <div className="flex flex-col items-start gap-[8px]">
                     <Button label={running ? 'Go on with your exam' : 'Start the exam'} icon="fa-solid fa-play" isLoading={saving} onClick={running ? handleStart : ()=>setAsking(true)}></Button>
                     <ErrorText message={startError}></ErrorText>

@@ -39,7 +39,7 @@ export function Assignment(){
                 {isReady &&
                     <div className="flex max-lg:flex-col justify-between items-start gap-y-[28px]">
                         <div className="w-[64%] max-lg:w-[100%] flex flex-col gap-[28px]">
-                            <div><h1>{detail.title}</h1><p className="mt-[12px] whitespace-pre-line wrap-anywhere">{detail.instructions}</p></div>
+                            <div><h1>{detail.title}</h1><p className="mt-[12px] whitespace-pre-line wrap-anywhere body-text">{detail.instructions}</p></div>
                             <SubmissionState isClosed={isClosed} canWrite={canWrite}></SubmissionState>
                             {canWrite && <AnswerForm assignment={detail} submission={submission}></AnswerForm>}
                         </div>

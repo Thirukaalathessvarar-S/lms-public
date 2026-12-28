@@ -4,6 +4,10 @@ export function loginPath(path:string){
     return `/login?next=${encodeURIComponent(path)}`;
 }
 
+export function registerPath(path:string){
+    return `/register?next=${encodeURIComponent(path)}`;
+}
+
 // only a path of this site is followed after a login
 export function safeNext(next:string | null){
     return next && /^\/(?![/\\])/.test(next) ? next : '/dashboard';

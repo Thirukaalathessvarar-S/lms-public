@@ -1,8 +1,9 @@
 import {createSlice} from '@reduxjs/toolkit'
-import {fetchExams , findExamCourse , startExam , fetchExamAttempt , fetchMyExamAttempts , saveExamAnswer , submitExam , fetchExam , saveExamFiles} from '../../asyncThunk/examThunk.ts'
+import {fetchExams , fetchExamChecklist , findExamCourse , startExam , fetchExamAttempt , fetchMyExamAttempts , saveExamAnswer , submitExam , fetchExam , saveExamFiles} from '../../asyncThunk/examThunk.ts'
 import type {ExamState} from '../../../interfaces/types.ts'
 
 const initialState: ExamState = {
+    checklist:null,
     items:[],
     detail:null,
     attempt:null,
@@ -23,6 +24,7 @@ const examSlice = createSlice({
             state.attempt = null;
         },
         closeExam(state){
+            state.checklist = null;
             state.detail = null;
             state.attempt = null;
             state.attempts = [];
@@ -48,6 +50,9 @@ const examSlice = createSlice({
                 }
                 state.loading = false;
                 state.error = action.payload ?? 'something went wrong';
+            })
+            .addCase(fetchExamChecklist.fulfilled , (state , action)=>{
+                state.checklist = action.payload;
             })
             .addCase(fetchExam.fulfilled , (state , action)=>{
                 state.detail = action.payload;

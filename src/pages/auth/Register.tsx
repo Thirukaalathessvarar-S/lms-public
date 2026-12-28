@@ -1,12 +1,13 @@
 import {useEffect , useState} from 'react'
 import * as yup from 'yup'
-import {Link , Navigate} from 'react-router'
+import {Link , Navigate , useSearchParams} from 'react-router'
 import {useDispatch , useSelector} from 'react-redux'
 import type {AppDispatch , RootState} from '../../store/store.ts'
 import {clearAuthMessage} from '../../store/slice/auth/authFormSlice.ts'
 import {loginUser , registerUser} from '../../store/asyncThunk/authThunk.ts'
 import {registerSchema} from '../../validation/authSchema.ts'
 import {collectErrors} from '../../utils/collectErrors.ts'
+import {loginPath , safeNext} from '../../utils/links.ts'
 import usePageTitle from '../../hooks/UsePageTitle.ts'
 import {AuthPanel} from '../../components/common/AuthPanel.tsx'
 import {ResendButton} from '../../components/button/ResendButton.tsx'
@@ -21,6 +22,8 @@ import type {RegisterErrors , RegisterField , RegisterValues} from '../../interf
 export function Register(){
     usePageTitle('Sign up');
     const dispatch = useDispatch<AppDispatch>();
+    const [searchParams] = useSearchParams();
+    const next = searchParams.get('next');
     const token = useSelector((state:RootState)=>state.auth.accessToken);
     const {loading , error} = useSelector((state:RootState)=>state.authForm);
     const [errors , setErrors] = useState<RegisterErrors>({});
@@ -63,7 +66,7 @@ export function Register(){
     }
 
     if(token && sentTo===''){
-        return <Navigate to="/dashboard" replace={true}></Navigate>
+        return <Navigate to={safeNext(next)} replace={true}></Navigate>
     }
 
     return(
@@ -74,14 +77,14 @@ export function Register(){
                     <h1>Check Your Email</h1>
                     <p className="wrap-anywhere">We sent a link to <span className="label">{sentTo}</span>. Open it to confirm your email, then you can join courses.</p>
                     <div className="flex flex-wrap gap-[12px]">
-                        <LinkButton to="/courses" label="Browse courses"></LinkButton>
+                        {next ? <LinkButton to={safeNext(next)} label="Back to the course"></LinkButton> : <LinkButton to="/courses" label="Browse courses"></LinkButton>}
                         <ResendButton email={sentTo}></ResendButton>
                     </div>
                 </>
                 : <>
                     <div>
                         <h1>Create Your Account</h1>
-                        <p className="mt-[8px]">Already have one? <Link to="/login" className="link">Log in</Link></p>
+                        <p className="mt-[8px]">Already have one? <Link to={next ? loginPath(safeNext(next)) : '/login'} className="link">Log in</Link></p>
                     </div>
                     <form noValidate onSubmit={(event)=>{event.preventDefault();handleSubmit(event.currentTarget)}} className="flex flex-col gap-[20px]">
                         <div className="flex max-sm:flex-col justify-between gap-y-[20px]">

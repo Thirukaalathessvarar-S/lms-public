@@ -24,7 +24,7 @@ export function ComingUp(){
             {outlookError!=='' && <ErrorState message={outlookError} onRetry={()=>dispatch(fetchCourseOutlook({ids:activeCourseIds(items) , token}))}></ErrorState>}
             <div className="flex flex-wrap justify-between gap-y-[12px]">
                 {coming.map((item)=>(
-                    <Link key={item.id} to={item.to} className="w-[49%] max-lg:w-[100%] row-card row-card-nowrap">
+                    <Link key={item.id} to={item.to} className={coming.length===1 ? 'w-[100%] row-card row-card-nowrap' : 'w-[49%] max-lg:w-[100%] row-card row-card-nowrap'}>
                         <span className="icon-box"><i className={item.icon}></i></span>
                         <span className="flex-1 overflow-hidden"><span className="block card-title truncate">{item.title}</span><span className="block small-text truncate">{item.courseTitle}</span></span>
                         <span className="label text-right">{item.word}<span className="block small-text">{formatDateTime(item.at)}</span></span>

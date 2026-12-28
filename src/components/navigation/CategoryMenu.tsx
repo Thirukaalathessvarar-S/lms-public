@@ -19,9 +19,9 @@ export function CategoryMenu(){
         <div ref={boxRef} className="relative">
             <Button label="Categories" icon="fa-solid fa-list" variant="nav-link" onClick={()=>setOpen(!isOpen)}></Button>
             {isOpen &&
-                <div className="menu-panel menu-panel-left on-dark">
+                <div className="menu-panel menu-panel-left">
                     {categories.map((category)=>(
-                        <Link key={category} to={`/courses?category=${encodeURIComponent(category)}`} onClick={()=>setOpen(false)} className="menu-item"><i className={`${categoryIcon(category)} fa-fw`}></i>{category}</Link>
+                        <Link key={category} to={`/courses?category=${encodeURIComponent(category)}`} onClick={()=>setOpen(false)} className="menu-item"><i className={`${categoryIcon(category)} fa-fw meta-icon`}></i>{category}</Link>
                     ))}
                 </div>
             }

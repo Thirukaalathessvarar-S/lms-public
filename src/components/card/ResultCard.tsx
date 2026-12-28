@@ -33,7 +33,7 @@ export function ResultCard({result , number , onFile} : ResultCardProps){
         <div className="card">
             <div className="card-head">
                 <p className="label">Question {number}</p>
-                <Badge label={result.points===null ? 'Not marked yet' : `${points}${result.maxMarks ? ` of ${result.maxMarks}` : ''} ${points===1 && !result.maxMarks ? 'point' : 'points'}`} icon={result.points===null ? 'fa-solid fa-hourglass-half' : isRight ? 'fa-solid fa-circle-check' : isPart ? 'fa-solid fa-circle-half-stroke' : 'fa-solid fa-circle-xmark'} variant={result.points===null ? 'badge-mustard' : isRight ? 'badge-green' : isPart ? 'badge-slate' : 'badge-dark'}></Badge>
+                <Badge label={result.points===null ? 'Not marked yet' : `${points}${result.maxMarks ? ` of ${result.maxMarks}` : ''} ${points===1 && !result.maxMarks ? 'point' : 'points'}`} icon={result.points===null ? 'fa-solid fa-hourglass-half' : isRight ? 'fa-solid fa-circle-check' : isPart ? 'fa-solid fa-circle-half-stroke' : 'fa-solid fa-circle-xmark'} variant={result.points===null ? 'badge-mustard' : isRight ? 'badge-slate' : isPart ? 'badge-slate' : 'badge-dark'}></Badge>
             </div>
             <div className="card-body">
                 <p className="card-title whitespace-pre-line wrap-anywhere">{question.body}</p>

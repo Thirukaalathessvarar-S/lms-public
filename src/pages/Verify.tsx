@@ -65,6 +65,14 @@ export function Verify(){
                     {!code && <div className="fact-panel fact-panel-row"><span className="icon-box"><i className="fa-solid fa-shield-halved"></i></span><p>The result shows who earned the certificate, for which course and if it is still valid.</p></div>}
                     {code && !verified && error==='' && <Loader kind="panel"></Loader>}
                     {code && error!=='' && <ErrorState message={error==='Certificate not found' ? 'No certificate has this code' : error} onRetry={error==='Certificate not found' ? undefined : ()=>dispatch(fetchVerifiedCertificate(code))}></ErrorState>}
+                    {code && error==='Certificate not found' &&
+                        <div className="fact-panel">
+                            <p className="card-title">How to check it again</p>
+                            <p><i className="fa-solid fa-file-pdf fa-fw"></i> The code stands at the bottom of the PDF: 40 letters and digits, with no spaces. Type it again or paste it whole.</p>
+                            <p><i className="fa-solid fa-qrcode fa-fw"></i> Scan the QR code on the PDF with a phone camera. It opens the right page by itself.</p>
+                            <p><i className="fa-solid fa-envelope fa-fw"></i> Still no match? Ask the student to send the public link from their Certificates page.</p>
+                        </div>
+                    }
                     {code && verified && error==='' && <VerifyResult certificate={verified}></VerifyResult>}
                 </div>
             </div>

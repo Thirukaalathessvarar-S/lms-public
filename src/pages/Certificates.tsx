@@ -8,8 +8,8 @@ import {CertificateCard} from '../components/card/CertificateCard.tsx'
 import {Pagination} from '../components/common/Pagination.tsx'
 import {Loader} from '../components/common/Loader.tsx'
 import {ErrorState} from '../components/common/ErrorState.tsx'
+import {EmptyState} from '../components/common/EmptyState.tsx'
 import {LinkButton} from '../components/common/LinkButton.tsx'
-import certificatePhoto from '../assets/images/student-certificate.jpg'
 
 const PAGE_SIZE = 20;
 
@@ -34,12 +34,7 @@ export function Certificates(){
             <h1>Certificates</h1>
             {loading && <Loader kind="rows" count={3}></Loader>}
             {!loading && error!=='' && <ErrorState message={error} onRetry={()=>dispatch(fetchMyCertificates(query))}></ErrorState>}
-            {!loading && error==='' && items.length===0 &&
-                <div className="flex max-md:flex-col justify-between items-center gap-[24px]">
-                    <img src={certificatePhoto} alt="A student with a certificate" className="w-[48%] max-md:w-[100%] photo aspect-video"></img>
-                    <div className="w-[46%] max-md:w-[100%] flex flex-col items-start gap-[14px]"><h2>Finish a Course to Get Your First Certificate</h2><p>It comes as a PDF with a code. Anyone can check the code on this site.</p><LinkButton to="/my-courses" label="Go to my courses"></LinkButton></div>
-                </div>
-            }
+            {!loading && error==='' && items.length===0 && <EmptyState icon="fa-solid fa-award" title="Finish a Course to Get Your First Certificate" text="It comes as a PDF with a code. Anyone can check the code on this site."><LinkButton to="/my-courses" label="Go to my courses"></LinkButton></EmptyState>}
             {!loading && error==='' && items.length > 0 && <div className="flex flex-col gap-[16px]">{items.map((item)=><CertificateCard key={item.id} certificate={item} isOpen={searchParams.get('open')===item.id}></CertificateCard>)}</div>}
             {!loading && error==='' && <Pagination currentPage={page} pageSize={PAGE_SIZE} total={total} onPage={(next)=>setSearchParams({page:String(next)})}></Pagination>}
         </section>

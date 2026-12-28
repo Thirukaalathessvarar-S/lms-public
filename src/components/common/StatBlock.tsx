@@ -1,8 +1,8 @@
 import type {StatBlockProps} from '../../interfaces/types.ts'
 
-export function StatBlock({icon , value , label} : StatBlockProps){
+export function StatBlock({icon , value , label , isCompact} : StatBlockProps){
     return(
-        <div className="fact-panel fact-panel-row">
+        <div className={`fact-panel fact-panel-row ${isCompact ? 'stat-compact' : ''}`}>
             <span className="icon-box"><i className={icon}></i></span>
             <div>
                 <p className="stat-number">{value}</p>

@@ -19,9 +19,9 @@ export function CourseHead(){
                     <h1>{course.title}</h1>
                     <div className="flex flex-wrap items-center gap-x-[20px] gap-y-[8px] small-text">
                         <Rating average={course.ratingAverage} count={course.ratingCount}></Rating>
-                        <span><i className="fa-solid fa-signal"></i> {levelWord(course.level)}</span>
-                        <span><i className="fa-solid fa-circle-play"></i> {countWord(course.lessonCount , 'lesson')}</span>
-                        <span><i className="fa-solid fa-clock"></i> {formatLength(course.totalDurationSeconds)}</span>
+                        <span><i className="fa-solid fa-signal meta-icon"></i> {levelWord(course.level)}</span>
+                        <span><i className="fa-solid fa-circle-play meta-icon"></i> {countWord(course.lessonCount , 'lesson')}</span>
+                        <span><i className="fa-solid fa-clock meta-icon"></i> {formatLength(course.totalDurationSeconds)}</span>
                         <span>By <Link to={`/teachers/${course.teacher.id}`} className="link">{course.teacher.name}</Link></span>
                     </div>
                 </div>

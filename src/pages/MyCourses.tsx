@@ -75,7 +75,7 @@ export function MyCourses(){
                 <>
                     <Tabs items={[{id:'all' , label:'All' , count:groups.all.length} , {id:'active' , label:'Active' , count:groups.active.length} , {id:'completed' , label:'Completed' , count:groups.completed.length} , {id:'ended' , label:'Ended' , count:groups.ended.length}]} activeId={tab} onPick={setTab}></Tabs>
                     {total > PAGE_SIZE && <p className="small-text">The tabs count the courses on this page.</p>}
-                    {shown.length===0 && <EmptyState icon="fa-solid fa-book-open" title={`No ${levelTitle(tab)} Course Here`} text="Look in another tab or find something new."><LinkButton to="/courses" label="Explore courses" variant="btn-quiet"></LinkButton></EmptyState>}
+                    {shown.length===0 && <EmptyState icon="fa-solid fa-book-open" title={`No ${levelTitle(tab)} Course Here`} text="Look in another tab or find something new."><LinkButton to="/courses" label="Explore courses"></LinkButton></EmptyState>}
                     <div className="card-row">{shown.map((enrollment)=><EnrolledCard key={enrollment.id} enrollment={enrollment} course={courses[enrollment.courseId]} onLeave={()=>setLeaving(enrollment)}></EnrolledCard>)}</div>
                     <Pagination currentPage={page} pageSize={PAGE_SIZE} total={total} onPage={(next)=>setSearchParams({page:String(next)})}></Pagination>
                 </>

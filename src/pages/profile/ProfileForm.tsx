@@ -54,7 +54,7 @@ export function ProfileForm(){
                     <Avatar name={fullName(user)} url={photo} isLarge={true}></Avatar>
                     <p className="card-title wrap-anywhere">{fullName(user)}</p>
                     <p className="wrap-anywhere">{user.email}</p>
-                    <div>{user.isEmailVerified ? <Badge label="Email confirmed" icon="fa-solid fa-circle-check" variant="badge-green"></Badge> : <ResendButton email={user.email}></ResendButton>}</div>
+                    <div>{user.isEmailVerified ? <Badge label="Email confirmed" icon="fa-solid fa-circle-check" variant="badge-slate"></Badge> : <ResendButton email={user.email}></ResendButton>}</div>
                     <p className="small-text">Student since {formatDate(user.createdAt)}</p>
                 </div>
                 <form noValidate onSubmit={(event)=>{event.preventDefault();handleSubmit(event.currentTarget)}} className="w-[64%] max-lg:w-[58%] max-md:w-[100%] flex flex-col gap-[20px]">

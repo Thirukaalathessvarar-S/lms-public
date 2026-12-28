@@ -101,6 +101,8 @@ export type PublicTeacherSummary = {
     id:string;
     name:string;
     avatarUrl:string | null;
+    bio?:string | null;                 // optional : an older api leaves them out
+    yearsOfExperience?:number | null;
 }
 
 export type PublicCourse = {
@@ -140,6 +142,11 @@ export type PublicTeacher = {
     id:string;
     name:string;
     avatarUrl:string | null;
+    bio?:string | null;
+    yearsOfExperience?:number | null;
+    studentsTaught?:number;
+    ratingAverage?:number;
+    ratingCount?:number;
     courses:PublicCourse[];
 }
 
@@ -180,6 +187,7 @@ export type PublicState = {
     reviews:PublicReview[];
     reviewTotal:number;
     homeReviews:HomeReview[];
+    suggested:PublicCourse[];           // shown under a search with no match
     teacher:PublicTeacher | null;
     preview:LessonPreview | null;
     previewError:string;
@@ -549,7 +557,20 @@ export type ExamAttempt = {
     answers?:ReviewAnswer[];    // staff only
 }
 
+export type ChecklistItem = {
+    id:string;
+    title:string;
+    note:string;
+    to:string;
+}
+
+export type ExamChecklist = {
+    courseId:string;
+    items:ChecklistItem[];
+}
+
 export type ExamState = {
+    checklist:ExamChecklist | null;     // what is still open before a locked exam
     items:Exam[];
     detail:Exam | null;         // one exam with its pool , for editing
     attempt:ExamAttempt | null;
@@ -689,6 +710,13 @@ export type Notification = {
     createdAt:string;
 }
 
+export type NoticeText = {
+    title:string;
+    body:string;
+    link:string;
+    action:string;
+}
+
 export type NotificationState = {
     items:Notification[];
     total:number;
@@ -818,7 +846,7 @@ export type SelectOption = {
 export type StatusLook = {
     label:string;
     icon:string;
-    variant:string;                     // badge-green , badge-mustard , badge-slate , badge-dark , badge-sage
+    variant:string;                     // badge-mustard , badge-slate , badge-dark , badge-sage
 }
 
 export type FeatureItem = {
@@ -1041,6 +1069,7 @@ export type StatBlockProps = {
     icon:string;
     value:string | number;
     label:string;
+    isCompact?:boolean;                 // three in one row on a phone , the icon sits above the number
 }
 
 export type BreadcrumbProps = {
@@ -1316,6 +1345,7 @@ export type FocusHeadProps = {
 
 export type ExamIntroProps = {
     exam:Exam;
+    courseId:string;
     exitTo:string;
     onOpen:(attemptId:string)=>void;
 }

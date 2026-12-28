@@ -13,6 +13,17 @@ export const fetchPublicCourses = createAsyncThunk<{items:PublicCourse[]; total:
     }
 })
 
+// a search with no match still shows the best rated courses to try
+export const fetchSuggestedCourses = createAsyncThunk<PublicCourse[] , void , {rejectValue:string}>('public/fetchSuggestedCourses' , async (_ , {rejectWithValue})=>{
+    try{
+        const data = await getPublicCourses({sort:'rating' , limit:4});
+        return data.data;
+    }
+    catch(err){
+        return rejectWithValue(errorMessage(err , 'could not load the courses'));
+    }
+})
+
 export const fetchCategories = createAsyncThunk<string[] , void , {rejectValue:string}>('public/fetchCategories' , async (_ , {rejectWithValue})=>{
     try{
         const data = await getPublicCategories();

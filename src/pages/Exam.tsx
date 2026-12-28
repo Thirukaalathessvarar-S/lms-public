@@ -90,7 +90,7 @@ export function Exam(){
         <>
             <FocusHead title={detail.title} exitTo={exitTo} exitLabel={exitLabel}></FocusHead>
             <main className="container page">
-                {attempt ? <ExamResult exitTo={exitTo} exitLabel={exitLabel} onClose={handleClose}></ExamResult> : <ExamIntro exam={detail} exitTo={exitTo} onOpen={handleOpen}></ExamIntro>}
+                {attempt ? <ExamResult exitTo={exitTo} exitLabel={exitLabel} onClose={handleClose}></ExamResult> : <ExamIntro exam={detail} courseId={courseId} exitTo={exitTo} onOpen={handleOpen}></ExamIntro>}
             </main>
         </>
     )

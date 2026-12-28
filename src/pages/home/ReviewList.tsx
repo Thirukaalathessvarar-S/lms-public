@@ -16,7 +16,7 @@ export function ReviewList(){
                 <h2 className="mb-[28px]">What Students Say</h2>
                 <div className="flex flex-wrap gap-x-[2%] gap-y-[24px]">
                     {reviews.slice(0 , 3).map((review , index)=>(
-                        <div key={`${review.courseSlug}-${review.createdAt}`} data-aos={['fade-right' , 'zoom-in' , 'fade-left'][index]} data-aos-offset={200} data-aos-duration={1000} data-aos-once={true} className="w-[32%] max-lg:w-[100%] fact-panel">
+                        <div key={`${review.courseSlug}-${review.createdAt}`} data-aos={['fade-right' , 'zoom-in' , 'fade-left'][index]} data-aos-offset={200} data-aos-duration={1000} data-aos-once={true} className="w-[32%] max-lg:w-[100%] review-card">
                             <Rating average={review.rating}></Rating>
                             <p className="line-clamp-6 wrap-anywhere">{review.body}</p>
                             <div className="flex items-center gap-[12px] mt-auto">

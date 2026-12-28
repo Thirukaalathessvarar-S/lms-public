@@ -1,5 +1,5 @@
 import {createSlice} from '@reduxjs/toolkit'
-import {fetchPublicCourses , fetchCategories , fetchPublicCourse , fetchPublicReviews , fetchHomeReviews , fetchTeacher , fetchPreview} from '../../asyncThunk/publicThunk.ts'
+import {fetchPublicCourses , fetchSuggestedCourses , fetchCategories , fetchPublicCourse , fetchPublicReviews , fetchHomeReviews , fetchTeacher , fetchPreview} from '../../asyncThunk/publicThunk.ts'
 import type {PublicState} from '../../../interfaces/types.ts'
 
 const initialState: PublicState = {
@@ -11,6 +11,7 @@ const initialState: PublicState = {
     reviews:[],
     reviewTotal:0,
     homeReviews:[],
+    suggested:[],
     teacher:null,
     preview:null,
     previewError:'',
@@ -56,6 +57,9 @@ const publicSlice = createSlice({
             })
             .addCase(fetchPublicReviews.rejected , (state)=>{
                 state.loadingReviews = false;
+            })
+            .addCase(fetchSuggestedCourses.fulfilled , (state , action)=>{
+                state.suggested = action.payload;
             })
             .addCase(fetchHomeReviews.fulfilled , (state , action)=>{
                 state.homeReviews = action.payload;

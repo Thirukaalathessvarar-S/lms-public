@@ -7,7 +7,7 @@ import {clearAuthMessage} from '../../store/slice/auth/authFormSlice.ts'
 import {loginUser} from '../../store/asyncThunk/authThunk.ts'
 import {loginSchema} from '../../validation/authSchema.ts'
 import {collectErrors} from '../../utils/collectErrors.ts'
-import {safeNext , staffLink} from '../../utils/links.ts'
+import {registerPath , safeNext , staffLink} from '../../utils/links.ts'
 import {STAFF_ACCOUNT} from '../../constants/brand.ts'
 import usePageTitle from '../../hooks/UsePageTitle.ts'
 import {AuthPanel} from '../../components/common/AuthPanel.tsx'
@@ -62,7 +62,7 @@ export function Login(){
         <AuthPanel title="Welcome back" text="Your lessons are where you left them." image={signinPhoto} alt="A student working at a desk">
             <div>
                 <h1>Log In</h1>
-                <p className="mt-[8px]">New here? <Link to="/register" className="link">Create a student account</Link></p>
+                <p className="mt-[8px]">New here? <Link to={next ? registerPath(safeNext(next)) : '/register'} className="link">Create a student account</Link></p>
             </div>
             <form noValidate onSubmit={(event)=>{event.preventDefault();handleSubmit(event.currentTarget)}} className="flex flex-col gap-[20px]">
                 <Input label="Email" name="email" type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" isRequired={true} error={errors.email} onChange={()=>clearError('email')}></Input>

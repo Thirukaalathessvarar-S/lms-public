@@ -1,8 +1,8 @@
 import {createAsyncThunk} from '@reduxjs/toolkit'
-import {getMyEnrollments , getExams , getExam , postExamAttempt , getMyExamAttempts , getExamAttempt , putExamAnswer , getExamAnswerFile , postExamAnswerUpload , postExamSubmit} from '../../helpers/backend_helper.ts'
+import {getMyEnrollments , getExams , getExam , postExamAttempt , getMyExamAttempts , getExamAttempt , putExamAnswer , getExamAnswerFile , postExamAnswerUpload , postExamSubmit , getLessons , getAssignments , getMySubmission} from '../../helpers/backend_helper.ts'
 import {uploadFile} from './uploadFile.ts'
 import {errorMessage} from '../../utils/errorMessage.ts'
-import type {Exam , ExamAttempt , ExamAnswerQuery , ExamFileQuery , IdQuery , FileLinkQuery} from '../../interfaces/types.ts'
+import type {Exam , ExamAttempt , ExamAnswerQuery , ExamFileQuery , IdQuery , FileLinkQuery , ExamChecklist , ChecklistItem , Lesson , Assignment , Submission , ApiError} from '../../interfaces/types.ts'
 
 export const fetchExams = createAsyncThunk<Exam[] , IdQuery , {rejectValue:string}>('exam/fetchExams' , async (query , {rejectWithValue})=>{
     try{
@@ -106,6 +106,37 @@ export const openExamFile = createAsyncThunk<string , FileLinkQuery , {rejectVal
 })
 
 // an exam opened from a notification does not say its course , the joined courses are searched one by one
+// what still stands between the student and a locked exam : lessons not done and required work not passed
+export const fetchExamChecklist = createAsyncThunk<ExamChecklist , IdQuery , {rejectValue:string}>('exam/fetchExamChecklist' , async (query , {rejectWithValue})=>{
+    try{
+        const [lessons , assignments] = await Promise.all([getLessons(query.id , query.token) , getAssignments(query.id , query.token)]);
+        const items: ChecklistItem[] = lessons.data
+            .filter((lesson:Lesson)=>!lesson.isCompleted && !lesson.cancelledAt)
+            .map((lesson:Lesson)=>({id:lesson.id , title:lesson.title , note:lesson.type==='live' ? 'Join the live class' : 'Finish the video and any required quiz' , to:`/learn/${query.id}?lesson=${lesson.id}`}));
+        for(const assignment of assignments.data.filter((item:Assignment)=>item.isRequired)){
+            let submission: Submission | null = null;
+            try{
+                const saved = await getMySubmission(assignment.id , query.token);
+                submission = saved.data ?? null;
+            }
+            catch(err){
+                if((err as ApiError).response?.status!==404){
+                    throw err;
+                }
+            }
+            const isPassed = submission?.status==='returned' && (submission.marks ?? 0) >= assignment.passMarks;
+            if(!isPassed){
+                const note = !submission || submission.status==='draft' ? 'Hand it in' : submission.status==='returned' ? 'Not passed yet' : 'Waiting for your teacher to mark it';
+                items.push({id:assignment.id , title:assignment.title , note , to:`/assignments/${assignment.id}`});
+            }
+        }
+        return {courseId:query.id , items};
+    }
+    catch(err){
+        return rejectWithValue(errorMessage(err , 'could not load what is still open'));
+    }
+})
+
 export const findExamCourse = createAsyncThunk<string , IdQuery , {rejectValue:string}>('exam/findExamCourse' , async (query , {rejectWithValue})=>{
     try{
         const enrollments = await getMyEnrollments(0 , 50 , query.token);

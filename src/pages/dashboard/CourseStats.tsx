@@ -8,9 +8,9 @@ export function CourseStats(){
 
     return(
         <section id="stats" className="flex flex-wrap justify-between gap-y-[16px]">
-            <div className="w-[32%] max-md:w-[100%]"><StatBlock icon="fa-solid fa-book-open" value={items.filter((item)=>item.status==='active').length} label="Active courses"></StatBlock></div>
-            <div className="w-[32%] max-md:w-[48%]"><StatBlock icon="fa-solid fa-circle-check" value={items.filter((item)=>item.status==='completed').length} label="Completed"></StatBlock></div>
-            <div className="w-[32%] max-md:w-[48%]"><StatBlock icon="fa-solid fa-award" value={certificateTotal} label="Certificates"></StatBlock></div>
+            <div className="w-[32%]"><StatBlock icon="fa-solid fa-book-open" value={items.filter((item)=>item.status==='active').length} label="Active courses" isCompact={true}></StatBlock></div>
+            <div className="w-[32%]"><StatBlock icon="fa-solid fa-circle-check" value={items.filter((item)=>item.status==='completed').length} label="Completed" isCompact={true}></StatBlock></div>
+            <div className="w-[32%]"><StatBlock icon="fa-solid fa-award" value={certificateTotal} label="Certificates" isCompact={true}></StatBlock></div>
         </section>
     )
 }

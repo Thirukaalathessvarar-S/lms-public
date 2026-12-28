@@ -13,12 +13,11 @@ export function FocusHead({title , exitTo , exitLabel , endsAt , onEnd} : FocusH
     return(
         <header className="site-header">
             <div className="container flex justify-between items-center gap-[16px] py-[12px]">
-                <div className="flex items-center gap-[12px] overflow-hidden">
-                    <Link to={exitTo} title={exitLabel} className="btn-icon"><i className="fa-solid fa-arrow-left"></i></Link>
-                    <p className="card-title truncate">{title}</p>
+                <div className="flex items-center gap-[16px] overflow-hidden">
+                    <Link to={exitTo} className="btn-text shrink-0"><i className="fa-solid fa-arrow-left"></i>{exitLabel}</Link>
+                    <p className="card-title truncate max-sm:hidden">{title}</p>
                 </div>
                 {endsAt && <p className={`badge ${isEnding ? 'badge-dark' : 'badge-slate'} text-[length:var(--body-size)]`}><i className={isEnding ? 'fa-solid fa-triangle-exclamation' : 'fa-solid fa-clock'}></i>{formatClock(secondsLeft)} left</p>}
-                {!endsAt && <span className="max-sm:hidden"><Link to={exitTo} className="btn-text">{exitLabel}</Link></span>}
             </div>
         </header>
     )

@@ -8,7 +8,7 @@ export function StudentLayout(){
         <div className="min-h-screen flex flex-col">
             <Header></Header>
             <VerifyBanner></VerifyBanner>
-            <div className="container page flex-1 flex max-lg:flex-col justify-between gap-[24px]">
+            <div className="container page flex-1 flex max-lg:flex-col justify-between max-lg:justify-start gap-[24px]">
                 <StudentMenu></StudentMenu>
                 <main className="w-[77%] max-lg:w-[100%]"><Outlet></Outlet></main>
             </div>

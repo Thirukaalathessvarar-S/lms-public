@@ -5,6 +5,7 @@ import {ProtectedRoute} from './utils/ProtectedRoute.tsx'
 import {AppLayout} from './layout/AppLayout.tsx'
 import {FocusLayout} from './layout/FocusLayout.tsx'
 import {StudentLayout} from './layout/StudentLayout.tsx'
+import {LearnLayout} from './layout/LearnLayout.tsx'
 import {Home} from './pages/Home.tsx'
 import {Courses} from './pages/Courses.tsx'
 import {Course} from './pages/Course.tsx'
@@ -64,7 +65,7 @@ export default function App(){
                         <Route path="/exam-attempts/:id" element={<LinkResolver kind="exam"></LinkResolver>}></Route>
                         <Route path="/quiz-attempts/:id" element={<LinkResolver kind="quiz"></LinkResolver>}></Route>
                     </Route>
-                    <Route element={<AppLayout></AppLayout>}>
+                    <Route element={<LearnLayout></LearnLayout>}>
                         <Route path="/learn/:courseId" element={<Learn></Learn>}></Route>
                     </Route>
                     <Route path="/courses/:courseId/reviews" element={<CourseReviewLink></CourseReviewLink>}></Route>

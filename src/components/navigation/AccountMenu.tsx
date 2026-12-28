@@ -29,12 +29,12 @@ export function AccountMenu(){
                 <i className="fa-solid fa-chevron-down small-text"></i>
             </Button>
             {isOpen &&
-                <div className="menu-panel on-dark">
-                    <p className="py-[8px] px-[12px] truncate font-bold text-[color:var(--on-dark)]">{fullName(user)}</p>
+                <div className="menu-panel">
+                    <p className="py-[8px] px-[12px] truncate font-bold text-[color:var(--headline)]">{fullName(user)}</p>
                     {studentLinks.map((link)=>(
-                        <Link key={link.to} to={link.to} onClick={()=>setOpen(false)} className="menu-item"><i className={`${link.icon} fa-fw`}></i>{link.label}</Link>
+                        <Link key={link.to} to={link.to} onClick={()=>setOpen(false)} className="menu-item"><i className={`${link.icon} fa-fw meta-icon`}></i>{link.label}</Link>
                     ))}
-                    <Button label="Log out" icon="fa-solid fa-right-from-bracket fa-fw" variant="menu-item" onClick={handleLogout}></Button>
+                    <Button label="Log out" icon="fa-solid fa-right-from-bracket fa-fw meta-icon" variant="menu-item" onClick={handleLogout}></Button>
                 </div>
             }
         </div>

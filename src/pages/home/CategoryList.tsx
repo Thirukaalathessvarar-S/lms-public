@@ -19,16 +19,18 @@ export function CategoryList(){
     return(
         <section id="categories" className="section section-first">
             <div className="container">
-                <SectionHead title="Pick a Topic">{categories.length > SHOWN && <LinkButton to="/courses" label="All courses" variant="btn-text"></LinkButton>}</SectionHead>
+                <SectionHead eyebrow="Categories" title="Pick a Topic"></SectionHead>
                 {categoryError!=='' && <ErrorState message={categoryError} onRetry={()=>dispatch(fetchCategories())}></ErrorState>}
-                <div data-aos="fade-right" data-aos-once={true} data-aos-offset={100} data-aos-duration={1300} className="flex flex-wrap gap-x-[2%] gap-y-[16px]">
+                <div data-aos="fade-right" data-aos-once={true} data-aos-offset={100} data-aos-duration={1300} className="showcase-row">
                     {categories.slice(0 , SHOWN).map((category)=>(
-                        <Link key={category} to={`/courses?category=${encodeURIComponent(category)}`} className="card-cell category-tile">
+                        <Link key={category} to={`/courses?category=${encodeURIComponent(category)}`} className="topic-card">
                             <span className="icon-box"><i className={categoryIcon(category)}></i></span>
-                            <span className="card-title">{category}</span>
+                            <span className="card-title capitalize">{category}</span>
+                            <span className="small-text">View courses</span>
                         </Link>
                     ))}
                 </div>
+                {categories.length > SHOWN && <div className="flex justify-center mt-[32px]"><LinkButton to="/courses" label="All courses"></LinkButton></div>}
             </div>
         </section>
     )

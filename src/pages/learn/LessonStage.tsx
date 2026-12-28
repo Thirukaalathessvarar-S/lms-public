@@ -49,7 +49,7 @@ export function LessonStage({lessonId , onPick} : LessonOutlineProps){
             {detail.type==='live' ? <LiveClassCard lesson={detail}></LiveClassCard> : <LessonVideo lesson={detail}></LessonVideo>}
             <h1>{detail.title}</h1>
             <div className="flex flex-wrap justify-between gap-[12px]">
-                {before ? <Button label="Previous" icon="fa-solid fa-arrow-left" title={before.title} variant="btn-quiet btn-small" onClick={()=>onPick(before.id)}></Button> : <span></span>}
+                {before ? <Button label="Previous" title={before.title} variant="btn-quiet btn-small" onClick={()=>onPick(before.id)}></Button> : <span></span>}
                 {after && <Button label={after.isLocked ? 'Next lesson is locked' : 'Next lesson'} icon={after.isLocked ? 'fa-solid fa-lock' : 'fa-solid fa-arrow-right'} title={after.title} variant="btn btn-small" isDisabled={after.isLocked} onClick={()=>onPick(after.id)}></Button>}
             </div>
             <LessonTabs lesson={detail}></LessonTabs>

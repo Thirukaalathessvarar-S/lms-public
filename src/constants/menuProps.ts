@@ -1,4 +1,4 @@
-import type {NavLink , StudentLink , SelectOption , FeatureItem} from '../interfaces/types.ts'
+import type {NavLink , StudentLink , SelectOption , FeatureItem , SocialLink} from '../interfaces/types.ts'
 
 export const headerLinks : NavLink[] = [
     {to:'/courses' , label:'Courses'},
@@ -31,10 +31,10 @@ export const sortOptions : SelectOption[] = [
 ]
 
 export const benefitItems : FeatureItem[] = [
-    {icon:'fa-solid fa-circle-play' , title:'Short video lessons' , text:'Watch in your own time, pick up where you stopped'},
-    {icon:'fa-solid fa-video' , title:'Live classes' , text:'Meet the teacher, ask during the class'},
+    {icon:'fa-solid fa-circle-play' , title:'Short video lessons' , text:'Learn at your own pace'},
+    {icon:'fa-solid fa-video' , title:'Live classes' , text:'Ask your teacher live'},
     {icon:'fa-solid fa-comments' , title:'Answers from teachers' , text:'Ask under any lesson'},
-    {icon:'fa-solid fa-award' , title:'A certificate to show' , text:'Anyone can check it with its code'}
+    {icon:'fa-solid fa-award' , title:'A certificate to show' , text:'Verified by its code'}
 ]
 
 export const stepItems : FeatureItem[] = [
@@ -42,4 +42,12 @@ export const stepItems : FeatureItem[] = [
     {icon:'fa-solid fa-pen-to-square' , title:'Practise' , text:'Quizzes and assignments show what you already know.'},
     {icon:'fa-solid fa-stopwatch' , title:'Take the exam' , text:'One timed exam at the end, marked by your teacher.'},
     {icon:'fa-solid fa-award' , title:'Get the certificate' , text:'Download it as a PDF with a code for employers.'}
+]
+
+// placeholders until the school has its own pages , put the real addresses here
+export const socialLinks : SocialLink[] = [
+    {label:'Facebook' , icon:'fa-brands fa-facebook' , url:'https://www.facebook.com'},
+    {label:'Instagram' , icon:'fa-brands fa-instagram' , url:'https://www.instagram.com'},
+    {label:'YouTube' , icon:'fa-brands fa-youtube' , url:'https://www.youtube.com'},
+    {label:'LinkedIn' , icon:'fa-brands fa-linkedin' , url:'https://www.linkedin.com'}
 ]

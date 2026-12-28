@@ -41,7 +41,7 @@ export function Teacher(){
                                 </div>
                             </div>
                             <div className="w-[38%] max-lg:w-[100%] flex flex-col gap-[12px] text-[color:var(--headline)]">
-                                {!!teacher.yearsOfExperience && <p><i className="fa-solid fa-chart-line fa-fw meta-icon"></i> {countWord(teacher.yearsOfExperience , 'year')} of trading experience</p>}
+                                {!!teacher.yearsOfExperience && <p><i className="fa-solid fa-chart-line fa-fw meta-icon"></i> {countWord(teacher.yearsOfExperience , 'year')} of experience</p>}
                                 {teacher.studentsTaught!==undefined && <p><i className="fa-solid fa-user-graduate fa-fw meta-icon"></i> {countWord(teacher.studentsTaught , 'student')} taught</p>}
                                 <p><i className="fa-solid fa-book-open fa-fw meta-icon"></i> Teaches {countWord(teacher.courses.length , 'course')} here</p>
                                 {teacher.ratingAverage!==undefined && <Rating average={teacher.ratingAverage} count={teacher.ratingCount ?? 0}></Rating>}

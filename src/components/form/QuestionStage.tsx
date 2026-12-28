@@ -37,7 +37,7 @@ export function QuestionStage({questions , answers , note , isSubmitting , onAns
                 <h2 className="whitespace-pre-line wrap-anywhere">{question.body}</h2>
                 <AnswerField key={question.id} question={question} answer={answers[question.id] ?? null} onAnswer={(answer)=>onAnswer(question.id , answer)} onFiles={(files)=>onFiles?.(question.id , files)}></AnswerField>
                 <div className="flex flex-wrap justify-between gap-[12px] mt-[12px]">
-                    <Button label="Previous" icon="fa-solid fa-arrow-left" variant="btn-quiet" isDisabled={current===0} onClick={()=>handlePick(current - 1)}></Button>
+                    <Button label="Previous" variant="btn-quiet" isDisabled={current===0} onClick={()=>handlePick(current - 1)}></Button>
                     {current < questions.length - 1 ? <Button label="Next" icon="fa-solid fa-arrow-right" onClick={()=>handlePick(current + 1)}></Button> : <Button label="Hand in" icon="fa-solid fa-paper-plane" isLoading={isSubmitting} onClick={()=>setAsking(true)}></Button>}
                 </div>
             </div>

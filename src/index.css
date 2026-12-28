@@ -1015,6 +1015,7 @@ h3 {
 .footer-link {
     @apply
     self-start
+    whitespace-nowrap
     cursor-pointer
     text-[color:var(--headline)]
     underline
@@ -1304,29 +1305,68 @@ h3 {
     text-[color:var(--teak)];
 }
 
-.category-tile {
+/* the home page card rows are centred , so a short row leaves no lopsided gap */
+.showcase-row {
     @apply
     flex
+    flex-wrap
+    justify-center
+    gap-x-[2%]
+    gap-y-[24px];
+}
+
+.topic-card {
+    @apply
+    flex
+    flex-col
     items-center
-    gap-[14px]
+    gap-[10px]
+    w-[23.5%]
+    max-lg:w-[32%]
     max-sm:w-[48%]
     rounded-[16px]
-    bg-(color:--bg)
-    py-[14px]
-    max-sm:py-[10px]
-    px-[16px]
-    max-sm:px-[8px]
+    border-[1px]
+    border-(color:--surface)
+    py-[28px]
+    px-[12px]
+    text-center
     hover:bg-(color:--secondary);
 }
 
-.category-tile:hover .card-title {
+.topic-card:hover .card-title,
+.topic-card:hover .small-text {
     color:var(--on-dark);
 }
 
-.category-tile .icon-box {
+.topic-card .icon-box {
     @apply
-    bg-(color:--bg)
+    p-[14px]
+    text-[length:var(--cover-icon-size)]
+    leading-[calc(var(--cover-icon-size)+4px)]
     text-[color:var(--teak)];
+}
+
+.showcase-card {
+    @apply
+    flex
+    w-[31%]
+    max-lg:w-[48%]
+    max-sm:w-[100%]
+    rounded-[16px]
+    border-[1px]
+    border-(color:--surface)
+    p-[16px];
+}
+
+.showcase-price {
+    @apply
+    flex
+    flex-wrap
+    justify-between
+    items-center
+    gap-[12px]
+    mt-auto
+    pt-[6px];
 }
 
 .section-tight {
@@ -1517,10 +1557,11 @@ body .toast {
     max-sm:overflow-x-auto
     max-sm:gap-x-[16px]
     max-sm:pb-[8px]
+    max-sm:justify-start
     [scrollbar-width:none];
 }
 
-.course-swipe .card-cell {
+.course-swipe .showcase-card {
     @apply
     max-sm:w-[78%]
     max-sm:shrink-0;

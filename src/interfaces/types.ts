@@ -849,6 +849,12 @@ export type StatusLook = {
     variant:string;                     // badge-mustard , badge-slate , badge-dark , badge-sage
 }
 
+export type SocialLink = {
+    label:string;
+    icon:string;
+    url:string;
+}
+
 export type FeatureItem = {
     icon:string;
     title:string;
@@ -1141,7 +1147,6 @@ export type SectionHeadProps = {
     eyebrow?:string;
     title:string;
     text?:string;
-    children?:React.ReactNode;
 }
 
 export type ModalProps = {

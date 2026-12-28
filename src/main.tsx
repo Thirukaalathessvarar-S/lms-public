@@ -1,10 +1,21 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import 'aos/dist/aos.css'
 import './index.css'
+import AOS from 'aos'
+import { BrowserRouter } from 'react-router'
 import App from './App.tsx'
+import {Provider} from 'react-redux'
+import {store} from './store/store.ts'
+
+AOS.init();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <Provider store={store}>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </Provider>
   </StrictMode>,
 )

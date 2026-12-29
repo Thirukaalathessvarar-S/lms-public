@@ -1,5 +1,5 @@
 import {createSlice} from '@reduxjs/toolkit'
-import {fetchPublicCourses , fetchCategories , fetchHomeReviews} from '../../asyncThunk/publicThunk.ts'
+import {fetchPublicCourses , fetchCategories , fetchHomeReviews , fetchTestimonials} from '../../asyncThunk/publicThunk.ts'
 import type {PublicState} from '../../../interfaces/types.ts'
 
 const initialState: PublicState = {
@@ -7,6 +7,7 @@ const initialState: PublicState = {
     total:0,
     categories:[],
     homeReviews:[],
+    testimonials:[],
     categoryError:'',
     loading:true,
     error:''
@@ -36,6 +37,15 @@ const publicSlice = createSlice({
             })
             .addCase(fetchHomeReviews.fulfilled , (state , action)=>{
                 state.homeReviews = action.payload;
+            })
+            .addCase(fetchTestimonials.fulfilled , (state , action)=>{
+                state.testimonials = action.payload;
+            })
+            // the section hides when they cannot be loaded
+            .addCase(fetchTestimonials.rejected , (state , action)=>{
+                if(!action.meta.aborted){
+                    state.testimonials = [];
+                }
             })
             .addCase(fetchCategories.pending , (state)=>{
                 state.categoryError = '';

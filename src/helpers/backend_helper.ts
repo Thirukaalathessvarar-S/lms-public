@@ -24,6 +24,7 @@ export const getPublicCourse = (slug: string) => get(`/${url.PUBLIC}/${url.COURS
 export const getPublicLessons = (slug: string) => get(`/${url.PUBLIC}/${url.COURSE}/${slug}/lessons`);
 export const getPublicReviews = (slug: string, skip: number, limit: number) => get(`/${url.PUBLIC}/${url.COURSE}/${slug}/reviews`, { params: { skip, limit } });
 export const getLessonPreview = (lessonId: string) => get(`/${url.PUBLIC}/${url.LESSON}/${lessonId}/preview`);
+export const getPublicTestimonials = () => get(`/${url.PUBLIC}/testimonials`, { params: { limit: 3 } });
 export const getPublicTeacher = (teacherId: string) => get(`/${url.PUBLIC}/teachers/${teacherId}`);
 
 // Course

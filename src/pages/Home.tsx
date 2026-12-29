@@ -9,6 +9,7 @@ import {CategoryList} from './home/CategoryList.tsx'
 import {PopularCourses} from './home/PopularCourses.tsx'
 import {HowItWorks} from './home/HowItWorks.tsx'
 import {ReviewList} from './home/ReviewList.tsx'
+import {TestimonialList} from './home/TestimonialList.tsx'
 import {SignupBand} from './home/SignupBand.tsx'
 
 export function Home(){
@@ -32,6 +33,7 @@ export function Home(){
             <PopularCourses></PopularCourses>
             <HowItWorks></HowItWorks>
             <ReviewList></ReviewList>
+            <TestimonialList></TestimonialList>
             <SignupBand></SignupBand>
         </>
     )

@@ -8,7 +8,7 @@ export function SignupBand(){
             <div className="container flex max-lg:flex-col justify-between items-center gap-y-[28px] py-[56px] max-md:py-[40px]">
                 <div data-aos="fade-right" data-aos-once={true} data-aos-offset={200} data-aos-duration={1300} className="w-[50%] max-lg:w-[100%] flex flex-col items-start gap-[16px]">
                     <h2 className="on-dark-title">Your First Lesson Can Be Today</h2>
-                    <p>Create a free account, confirm your email and join any free course.</p>
+                    <p>Create a free account, confirm your email and join any course.</p>
                     <LinkButton to={appLink('/register')} label="Sign up for free" variant="btn-cream" isOutside={true}></LinkButton>
                 </div>
                 <div data-aos="fade-left" data-aos-once={true} data-aos-offset={200} data-aos-duration={1300} className="w-[42%] max-lg:w-[100%]"><img src={classPhoto} alt="A teacher speaking to a full classroom" className="photo aspect-video"></img></div>

@@ -21,7 +21,7 @@ export const levelOptions : SelectOption[] = [
 
 export const priceOptions : SelectOption[] = [
     {value:'true' , label:'Free'},
-    {value:'false' , label:'Paid'}
+    {value:'false' , label:'With a price'}
 ]
 
 export const sortOptions : SelectOption[] = [

@@ -1,7 +1,7 @@
 import {createAsyncThunk} from '@reduxjs/toolkit'
-import {getPublicCourses , getPublicCategories , getPublicReviews} from '../../helpers/backend_helper.ts'
+import {getPublicCourses , getPublicCategories , getPublicReviews , getPublicTestimonials} from '../../helpers/backend_helper.ts'
 import {errorMessage} from '../../utils/errorMessage.ts'
-import type {PublicCourse , PublicCourseQuery , PublicReview , HomeReview , PublicCategory} from '../../interfaces/types.ts'
+import type {PublicCourse , PublicCourseQuery , PublicReview , HomeReview , PublicCategory , PublicTestimonial} from '../../interfaces/types.ts'
 
 export const fetchPublicCourses = createAsyncThunk<{items:PublicCourse[]; total:number} , PublicCourseQuery , {rejectValue:string}>('public/fetchPublicCourses' , async (query , {rejectWithValue})=>{
     try{
@@ -31,5 +31,15 @@ export const fetchHomeReviews = createAsyncThunk<HomeReview[] , PublicCourse[] ,
     }
     catch(err){
         return rejectWithValue(errorMessage(err , 'could not load the reviews'));
+    }
+})
+
+export const fetchTestimonials = createAsyncThunk<PublicTestimonial[] , void , {rejectValue:string}>('public/fetchTestimonials' , async (_ , {rejectWithValue})=>{
+    try{
+        const data = await getPublicTestimonials();
+        return data.data;
+    }
+    catch(err){
+        return rejectWithValue(errorMessage(err , 'could not load the testimonials'));
     }
 })

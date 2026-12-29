@@ -172,6 +172,13 @@ export type PublicReviewQuery = {
     skip:number;
 }
 
+// what a student says about the school
+export type PublicTestimonial = {
+    body:string;
+    studentName:string;
+    createdAt:string;
+}
+
 // a review on the home page , with the course it is about
 export type HomeReview = PublicReview & {
     courseTitle:string;
@@ -190,6 +197,7 @@ export type PublicState = {
     total:number;
     categories:PublicCategory[];
     homeReviews:HomeReview[];
+    testimonials:PublicTestimonial[];
     categoryError:string;
     loading:boolean;
     error:string;
@@ -1411,4 +1419,8 @@ export type AttemptResultProps = {
     exitTo:string;
     exitLabel:string;
     onClose:()=>void;
+}
+
+export type PriceNoteProps = {
+    price:number;
 }

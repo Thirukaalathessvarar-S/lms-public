@@ -3,6 +3,7 @@ import {countWord , formatLength , formatPrice , levelWord} from '../../utils/fo
 import {Avatar} from '../common/Avatar.tsx'
 import {CourseCover} from '../common/CourseCover.tsx'
 import {Rating} from '../common/Rating.tsx'
+import {PriceNote} from '../common/PriceNote.tsx'
 import type {CourseCardProps} from '../../interfaces/types.ts'
 
 export function ShowcaseCard({course , aos} : CourseCardProps){
@@ -23,7 +24,7 @@ export function ShowcaseCard({course , aos} : CourseCardProps){
                     <p className="small-text truncate">by <span className="label">{course.teacher.name.split(' ')[0]}</span> in <span className="label capitalize">{course.category}</span></p>
                 </div>
                 <div className="showcase-price">
-                    <span className="card-title">{formatPrice(course.price)}</span>
+                    <div><p className="card-title">{formatPrice(course.price)}</p><PriceNote price={course.price}></PriceNote></div>
                     <span className="label underline underline-offset-4">Learn more</span>
                 </div>
             </a>

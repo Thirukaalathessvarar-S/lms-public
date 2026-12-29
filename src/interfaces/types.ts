@@ -1051,7 +1051,7 @@ export type CodeEditorProps = {
 
 export type BadgeProps = {
     label:string;
-    icon:string;
+    icon?:string;
     variant?:string;
 }
 

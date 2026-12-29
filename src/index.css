@@ -27,6 +27,7 @@
   --surface: #A7B8B3;
   --bg: #F6F1E8;
   --card: #FDFCFA;
+  --field: #DFE6E0;
   --teak: #8A5A3B;
   --headline: #1F2D3D;
   --subheadline: #4A7A26;
@@ -684,12 +685,11 @@ h3 {
     box-border
     py-[11px]
     w-[100%]
-    rounded-none
+    rounded-[10px]
     border-solid
-    border-[2px]
-    border-transparent
-    border-b-(color:--secondary)
-    bg-(color:--bg)
+    border-[1px]
+    border-(color:--caption)
+    bg-(color:--field)
     px-[14px]
     text-[length:var(--input-size)]
     leading-[calc(var(--input-size)+6px)]
@@ -708,19 +708,19 @@ h3 {
     file:cursor-pointer
     placeholder:text-[color:var(--paragraph)]
     focus-visible:outline-none
-    focus-visible:border-b-(color:--headline)
-    focus-visible:shadow-[0px_2px_0px_0px_var(--headline)]
+    focus-visible:border-(color:--primary)
+    focus-visible:shadow-[0px_0px_0px_1px_var(--primary)]
     disabled:cursor-not-allowed
     disabled:bg-(color:--surface)
     [&::-webkit-search-cancel-button]:appearance-none
-    [&:-webkit-autofill]:shadow-[inset_0px_0px_0px_1000px_var(--bg)]
+    [&:-webkit-autofill]:shadow-[inset_0px_0px_0px_1000px_var(--field)]
     [&:-webkit-autofill]:[-webkit-text-fill-color:var(--headline)];
 }
 
 .input-error {
     @apply
-    rounded-[10px]
-    border-(color:--secondary);
+    border-[2px]
+    border-(color:--headline);
 }
 
 .input-icon {
@@ -1369,43 +1369,87 @@ h3 {
     flex
     w-[31%]
     max-lg:w-[48%]
-    max-sm:w-[100%]
-    rounded-[16px]
-    bg-(color:--secondary)
-    text-[color:var(--on-dark)]
-    p-[16px];
+    max-sm:w-[100%];
 }
 
-/* sage for the quiet lines, cream for names and titles, mustard for the price */
-.showcase-card p,
-.showcase-card .small-text {
-    color:var(--surface);
-}
-
-.showcase-card h3,
-.showcase-card .label {
-    color:var(--on-dark);
-}
-
-.showcase-card .showcase-price .card-title {
-    color:var(--accent);
-}
-
-.showcase-card .avatar {
+/* the hover sits on the inner box , because aos owns the transition of the outer one */
+.showcase-box {
     @apply
-    bg-(color:--bg)
-    text-[color:var(--headline)];
+    flex
+    flex-col
+    w-[100%]
+    rounded-[16px]
+    overflow-hidden
+    border-[1px]
+    border-(color:--surface)
+    bg-(color:--card)
+    transition-[scale]
+    duration-300
+    hover:scale-[1.03]
+    motion-reduce:transition-none;
+}
+
+.showcase-photo {
+    @apply
+    relative;
+}
+
+.showcase-photo .cover {
+    @apply
+    rounded-[0px]
+    aspect-[8/5];
+}
+
+.showcase-photo .cover-plain {
+    @apply
+    bg-(color:--surface);
+}
+
+.showcase-body {
+    @apply
+    flex
+    flex-col
+    items-center
+    grow
+    gap-[8px]
+    pb-[18px]
+    px-[20px]
+    text-center;
+}
+
+/* the teacher stands half on the photo */
+.showcase-body .avatar {
+    @apply
+    relative
+    mt-[-32px]
+    w-[64px]
+    border-[4px]
+    border-(color:--card)
+    text-[length:var(--h3-size)];
 }
 
 .showcase-price {
     @apply
-    flex
-    flex-wrap
-    justify-between
-    items-center
-    gap-[12px]
-    mt-auto
-    pt-[6px];
+    text-[length:var(--h3-size)]
+    leading-[calc(var(--h3-size)+6px)]
+    font-bold
+    font-manrope
+    text-[color:var(--subheadline)];
+}
+
+.showcase-button {
+    @apply
+    shrink-0
+    rounded-[10px]
+    py-[7px]
+    px-[16px]
+    bg-(color:--surface)
+    text-[length:var(--input-size)]
+    leading-[calc(var(--input-size)+6px)]
+    font-bold
+    text-[color:var(--headline)]
+    group-hover:bg-(color:--primary)
+    group-hover:text-[color:var(--on-dark)];
 }
 
 .section-tight {

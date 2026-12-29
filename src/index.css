@@ -26,6 +26,7 @@
   --text: #56677A;
   --surface: #A7B8B3;
   --bg: #F6F1E8;
+  --card: #FDFCFA;
   --teak: #8A5A3B;
   --headline: #1F2D3D;
   --subheadline: #4A7A26;
@@ -466,7 +467,7 @@ h3 {
 .card {
     @apply
     rounded-[16px]
-    bg-(color:--bg);
+    bg-(color:--card);
 }
 
 .card-head {
@@ -533,7 +534,7 @@ h3 {
     items-center
     gap-[12px]
     rounded-[14px]
-    bg-(color:--bg)
+    bg-(color:--card)
     py-[14px]
     px-[18px]
     max-sm:px-[14px];
@@ -1330,7 +1331,7 @@ h3 {
     py-[36px]
     px-[12px]
     text-center
-    bg-(color:--bg)
+    bg-(color:--card)
     shadow-[0_12px_36px_-20px_var(--headline)];
 }
 
@@ -1439,7 +1440,7 @@ body .toast {
 
 .row-card-plain {
     @apply
-    bg-(color:--bg)
+    bg-(color:--card)
     text-[color:var(--paragraph)];
 }
 

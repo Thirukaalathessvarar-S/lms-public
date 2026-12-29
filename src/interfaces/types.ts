@@ -178,21 +178,19 @@ export type HomeReview = PublicReview & {
     courseSlug:string;
 }
 
+// only categories with a live course
+export type PublicCategory = {
+    name:string;
+    coverUrl:string | null;
+    courseCount:number;
+}
+
 export type PublicState = {
     courses:PublicCourse[];
     total:number;
-    categories:string[];
-    detail:PublicCourse | null;
-    lessons:PublicLesson[];
-    reviews:PublicReview[];
-    reviewTotal:number;
+    categories:PublicCategory[];
     homeReviews:HomeReview[];
-    suggested:PublicCourse[];           // shown under a search with no match
-    teacher:PublicTeacher | null;
-    preview:LessonPreview | null;
-    previewError:string;
     categoryError:string;
-    loadingReviews:boolean;
     loading:boolean;
     error:string;
 }
@@ -686,12 +684,9 @@ export type VerifiedCertificate = {
 }
 
 export type CertificateState = {
-    items:Certificate[];
-    total:number;
     verified:VerifiedCertificate | null;
     loading:boolean;
     error:string;
-    savingId:string | null;
 }
 
 export type DownloadQuery = {

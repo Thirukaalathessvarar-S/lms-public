@@ -1,6 +1,6 @@
 # lms-public
 
-The public site and the student area of the LMS. It only shows data and sends actions: all rules, rights and the database live in `lms-backend`.
+The public site of the LMS: the landing page and Verify certificate. Everything that needs a login lives in `lms-admin`. It only shows data and sends actions: all rules, rights and the database live in `lms-backend`.
 
 ## Start
 
@@ -11,7 +11,7 @@ The public site and the student area of the LMS. It only shows data and sends ac
 | Variable | What it is |
 |---|---|
 | `VITE_BACKEND_URL` | Address of the API |
-| `VITE_ADMIN_URL` | Address of the staff site, for the "Staff site" link and for staff links in emails |
+| `VITE_ADMIN_URL` | Address of the signed-in app (`lms-admin`). Log in, Sign up and course links open there |
 
 Everything in a `VITE_` variable ends up in the browser, so never put a secret there.
 
@@ -38,4 +38,3 @@ Everything in a `VITE_` variable ends up in the browser, so never put a secret t
 
 Only the colours at the top of `src/index.css` are allowed. No white, no black, no other shade.
 
-Code answers of students run in their own browser: JavaScript in a worker, Python with Pyodide and SQL with sql.js.

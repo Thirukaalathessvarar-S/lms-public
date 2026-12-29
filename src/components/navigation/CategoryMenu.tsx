@@ -1,5 +1,5 @@
+import {appLink} from '../../utils/links.ts'
 import {useRef , useState} from 'react'
-import {Link} from 'react-router'
 import {useSelector} from 'react-redux'
 import type {RootState} from '../../store/store.ts'
 import useOutsideClick from '../../hooks/UseOutsideClick.ts'
@@ -20,8 +20,8 @@ export function CategoryMenu(){
             <Button label="Categories" icon="fa-solid fa-list" variant="nav-link" onClick={()=>setOpen(!isOpen)}></Button>
             {isOpen &&
                 <div className="menu-panel menu-panel-left">
-                    {categories.map((category)=>(
-                        <Link key={category} to={`/courses?category=${encodeURIComponent(category)}`} onClick={()=>setOpen(false)} className="menu-item"><i className={`${categoryIcon(category)} fa-fw meta-icon`}></i>{category}</Link>
+                    {categories.map(({name:category})=>(
+                        <a key={category} href={appLink(`/courses?category=${encodeURIComponent(category)}`)} onClick={()=>setOpen(false)} className="menu-item"><i className={`${categoryIcon(category)} fa-fw meta-icon`}></i>{category}</a>
                     ))}
                 </div>
             }

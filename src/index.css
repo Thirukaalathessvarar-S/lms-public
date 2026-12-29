@@ -235,6 +235,8 @@ h3 {
 
 .star-icon {
     @apply
+    inline-flex
+    gap-[6px]
     text-[color:var(--accent)];
 }
 
@@ -1320,27 +1322,42 @@ h3 {
     flex
     flex-col
     items-center
-    gap-[10px]
+    gap-[14px]
     w-[23.5%]
     max-lg:w-[32%]
     max-sm:w-[48%]
-    rounded-[16px]
-    border-[1px]
-    border-(color:--surface)
-    py-[28px]
+    rounded-[12px]
+    py-[36px]
     px-[12px]
     text-center
-    hover:bg-(color:--secondary);
+    bg-(color:--bg)
+    shadow-[0_12px_36px_-20px_var(--headline)];
 }
 
-.topic-card:hover .card-title,
-.topic-card:hover .small-text {
-    color:var(--on-dark);
+.topic-card:hover .card-title {
+    color:var(--subheadline);
 }
 
-.topic-card .icon-box {
+/* the picture or the icon sits in the same small square , whatever the picture's shape */
+.topic-picture {
     @apply
-    p-[14px]
+    flex
+    items-center
+    justify-center
+    w-[36%]
+    aspect-square;
+}
+
+.topic-cover {
+    @apply
+    w-[100%]
+    aspect-square
+    rounded-[12px]
+    object-contain;
+}
+
+.topic-icon {
+    @apply
     text-[length:var(--cover-icon-size)]
     leading-[calc(var(--cover-icon-size)+4px)]
     text-[color:var(--teak)];
@@ -1353,9 +1370,30 @@ h3 {
     max-lg:w-[48%]
     max-sm:w-[100%]
     rounded-[16px]
-    border-[1px]
-    border-(color:--surface)
+    bg-(color:--secondary)
+    text-[color:var(--on-dark)]
     p-[16px];
+}
+
+/* sage for the quiet lines, cream for names and titles, mustard for the price */
+.showcase-card p,
+.showcase-card .small-text {
+    color:var(--surface);
+}
+
+.showcase-card h3,
+.showcase-card .label {
+    color:var(--on-dark);
+}
+
+.showcase-card .showcase-price .card-title {
+    color:var(--accent);
+}
+
+.showcase-card .avatar {
+    @apply
+    bg-(color:--bg)
+    text-[color:var(--headline)];
 }
 
 .showcase-price {

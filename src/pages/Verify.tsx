@@ -55,7 +55,7 @@ export function Verify(){
             <div className="container flex max-lg:flex-col justify-between items-start gap-y-[32px]">
                 <div className="w-[46%] max-lg:w-[100%] flex flex-col gap-[20px]">
                     <h1>Verify a Certificate</h1>
-                    <p>Every certificate has its own code. It stands at the bottom of the PDF, 40 letters and digits. The QR code on the PDF opens this page too.</p>
+                    <p>Every certificate has its own code. It stands at the bottom of the PDF and looks like 3f9a-1c07-b2de.</p>
                     <form noValidate onSubmit={(event)=>{event.preventDefault();handleSubmit(event.currentTarget)}} className="flex flex-col gap-[16px]">
                         <Input key={code} label="Certificate code" name="code" defaultValue={code} isRequired={true} autoComplete="off" error={codeError} onChange={()=>setCodeError('')}></Input>
                         <div className="flex justify-end"><Button label="Check the code" type="submit" isLoading={!!code && !verified && error===''}></Button></div>
@@ -64,12 +64,11 @@ export function Verify(){
                 <div className="w-[48%] max-lg:w-[100%]">
                     {!code && <div className="fact-panel fact-panel-row"><span className="icon-box"><i className="fa-solid fa-shield-halved"></i></span><p>The result shows who earned the certificate, for which course and if it is still valid.</p></div>}
                     {code && !verified && error==='' && <Loader kind="panel"></Loader>}
-                    {code && error!=='' && <ErrorState message={error==='Certificate not found' ? 'No certificate has this code' : error} onRetry={error==='Certificate not found' ? undefined : ()=>dispatch(fetchVerifiedCertificate(code))}></ErrorState>}
-                    {code && error==='Certificate not found' &&
+                    {code && error!=='' && <ErrorState message={error} onRetry={error.startsWith('No certificate') ? undefined : ()=>dispatch(fetchVerifiedCertificate(code))}></ErrorState>}
+                    {code && error.startsWith('No certificate') &&
                         <div className="fact-panel">
                             <p className="card-title">How to check it again</p>
-                            <p><i className="fa-solid fa-file-pdf fa-fw"></i> The code stands at the bottom of the PDF: 40 letters and digits, with no spaces. Type it again or paste it whole.</p>
-                            <p><i className="fa-solid fa-qrcode fa-fw"></i> Scan the QR code on the PDF with a phone camera. It opens the right page by itself.</p>
+                            <p><i className="fa-solid fa-file-pdf fa-fw"></i> The code stands at the bottom of the PDF. Type it again or paste it whole, dashes included.</p>
                             <p><i className="fa-solid fa-envelope fa-fw"></i> Still no match? Ask the student to send the public link from their Certificates page.</p>
                         </div>
                     }

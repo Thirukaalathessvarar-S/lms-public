@@ -1,4 +1,4 @@
-import {Link} from 'react-router'
+import {appLink} from '../../utils/links.ts'
 import {useSelector} from 'react-redux'
 import type {RootState} from '../../store/store.ts'
 import {Avatar} from '../../components/common/Avatar.tsx'
@@ -21,7 +21,7 @@ export function ReviewList(){
                             <p className="line-clamp-6 wrap-anywhere">{review.body}</p>
                             <div className="flex items-center gap-[12px] mt-auto">
                                 <Avatar name={review.reviewerName}></Avatar>
-                                <div className="overflow-hidden"><p className="label truncate">{review.reviewerName}</p><Link to={`/courses/${review.courseSlug}`} className="small-text underline underline-offset-4 line-clamp-1">{review.courseTitle}</Link></div>
+                                <div className="overflow-hidden"><p className="label truncate">{review.reviewerName}</p><a href={appLink(`/courses/${review.courseSlug}`)} className="small-text underline underline-offset-4 line-clamp-1">{review.courseTitle}</a></div>
                             </div>
                         </div>
                     ))}

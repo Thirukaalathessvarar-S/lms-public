@@ -8,5 +8,5 @@ export const reviewSchema = yup.object({
 
 export const commentSchema = textRule('Question' , 1 , 2000);
 
-// a certificate code , 40 letters from a to f and digits
-export const codeSchema = yup.string().trim().lowercase().required('Certificate code is required').matches(/^[0-9a-f]{40}$/ , 'Certificate code has 40 letters and digits, check for a missing one');
+// a certificate code , like 3f9a-1c07-b2de (older ones are 40 letters and digits)
+export const codeSchema = yup.string().trim().lowercase().required('Certificate code is required').matches(/^([0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}|[0-9a-f]{40})$/ , 'Certificate code looks like 3f9a-1c07-b2de , check for a missing part');
